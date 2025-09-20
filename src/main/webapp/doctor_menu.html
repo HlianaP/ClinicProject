@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <title>Πίνακας Ελέγχου Γιατρού</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f2f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .menu-container {
+      background-color: white;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      width: 400px;
+      text-align: center;
+    }
+
+    h2 {
+      color: #333;
+      margin-bottom: 30px;
+    }
+
+    .menu-button {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      background-color: #007bff;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: bold;
+      transition: background-color 0.3s;
+    }
+
+    .menu-button:hover {
+      background-color: #0056b3;
+    }
+
+    .logout {
+      background-color: #dc3545;
+    }
+
+    .logout:hover {
+      background-color: #b52a37;
+    }
+  </style>
+</head>
+<body>
+<div class="menu-container">
+  <h2>Καλώς ήρθατε, Γιατρέ</h2>
+
+  <a href="doctor_schedule" class="menu-button">📅 Προβολή Ραντεβού</a>
+  <a href="doctor_availability.html" class="menu-button">🏥 Καταχώρηση Διαθεσιμότητας</a>
+  <a href="doctor_cancel" class="menu-button">❌ Ακύρωση Ραντεβού (τουλάχιστον 3 ημέρες μετά)</a>
+  <a href="logout" class="menu-button logout">🚪 Αποσύνδεση</a>
+</div>
+</body>
+</html>

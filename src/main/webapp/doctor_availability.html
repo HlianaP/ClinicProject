@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <title>Διαθεσιμότητα Ιατρού</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f2f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 400px;
+      text-align: center;
+    }
+    h2 {
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      text-align: left;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h2>Καταχώρηση Διαθεσιμότητας</h2>
+  <form action="doctorAvailability" method="post">
+    <label for="available_date">Ημερομηνία:</label>
+    <input type="date" id="available_date" name="available_date" required>
+
+    <label for="start_time">Από ώρα:</label>
+    <input type="time" id="start_time" name="start_time" step="1800" required>
+
+    <label for="end_time">Έως ώρα:</label>
+    <input type="time" id="end_time" name="end_time" step="1800" required>
+
+    <button type="submit">Καταχώρηση</button>
+  </form>
+</div>
+</body>
+</html>

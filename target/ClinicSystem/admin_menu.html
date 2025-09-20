@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <title>Πίνακας Διαχειριστή</title>
+  <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eef1f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 400px;
+        }
+
+        h2 {
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        a.button {
+            display: block;
+            padding: 15px;
+            margin: 10px 0;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+
+        a.button:hover {
+            background-color: #0056b3;
+        }
+
+        .logout {
+            background-color: #dc3545;
+        }
+
+        .logout:hover {
+            background-color: #b52a3b;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+  <h2>Καλώς ήρθατε, Διαχειριστή</h2>
+
+  <a class="button" href="add_doctor.html">➕ Εισαγωγή Νέου Ιατρού</a>
+  <a class="button" href="register.html">➕ Εισαγωγή Νέου Χρήστη (Ασθενή)</a>
+  <a class="button" href="delete_doctor.html">❌ Διαγραφή Ιατρού</a>
+
+  <br>
+  <a class="button logout" href="logout">🚪 Αποσύνδεση</a>
+</div>
+</body>
+</html>

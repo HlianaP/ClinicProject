@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee
+                             http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd"
+         version="4.0">
+
+    <!-- Register ασθενή -->
+    <servlet>
+        <servlet-name>RegisterPatientServlet</servlet-name>
+        <servlet-class>servlet.RegisterPatientServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>RegisterPatientServlet</servlet-name>
+        <url-pattern>/register</url-pattern>
+    </servlet-mapping>
+
+    <!-- Patient -->
+    <servlet>
+        <servlet-name>PatientServlet</servlet-name>
+        <servlet-class>servlet.PatientServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>PatientServlet</servlet-name>
+        <url-pattern>/patient</url-pattern>
+    </servlet-mapping>
+
+    <!-- Patient login -->
+    <servlet>
+        <servlet-name>PatientLoginServlet</servlet-name>
+        <servlet-class>servlet.PatientLoginServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>PatientLoginServlet</servlet-name>
+        <url-pattern>/patient_login</url-pattern>
+    </servlet-mapping>
+
+    <!-- Admin login -->
+    <servlet>
+        <servlet-name>AdminLoginServlet</servlet-name>
+        <servlet-class>servlet.AdminLoginServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>AdminLoginServlet</servlet-name>
+        <url-pattern>/admin_login</url-pattern>
+    </servlet-mapping>
+
+    <!-- Admin panel -->
+    <servlet>
+        <servlet-name>AdminServlet</servlet-name>
+        <servlet-class>servlet.AdminServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>AdminServlet</servlet-name>
+        <url-pattern>/admin</url-pattern>
+    </servlet-mapping>
+
+    <!-- Doctor login -->
+    <servlet>
+        <servlet-name>DoctorLoginServlet</servlet-name>
+        <servlet-class>servlet.DoctorLoginServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>DoctorLoginServlet</servlet-name>
+        <url-pattern>/doctor_login</url-pattern>
+    </servlet-mapping>
+
+    <!-- Doctor panel -->
+    <servlet>
+        <servlet-name>DoctorServlet</servlet-name>
+        <servlet-class>servlet.DoctorServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>DoctorServlet</servlet-name>
+        <url-pattern>/doctor</url-pattern>
+    </servlet-mapping>
+
+    <!-- Appointments -->
+    <servlet>
+        <servlet-name>AppointmentsServlet</servlet-name>
+        <servlet-class>servlet.AppointmentsServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>AppointmentsServlet</servlet-name>
+        <url-pattern>/appointments</url-pattern>
+    </servlet-mapping>
+
+    <!-- Add doctor -->
+    <servlet>
+        <servlet-name>AddDoctorServlet</servlet-name>
+        <servlet-class>servlet.AddDoctorServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>AddDoctorServlet</servlet-name>
+        <url-pattern>/add_doctor</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>SearchAppointmentsServlet</servlet-name>
+        <servlet-class>servlet.SearchAppointmentsServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>SearchAppointmentsServlet</servlet-name>
+        <url-pattern>/searchAppointments</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>BookAppointmentServlet</servlet-name>
+        <servlet-class>servlet.BookAppointmentServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>BookAppointmentServlet</servlet-name>
+        <url-pattern>/bookAppointment</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>CancelAppointmentServlet</servlet-name>
+        <servlet-class>servlet.CancelAppointmentServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>CancelAppointmentServlet</servlet-name>
+        <url-pattern>/cancelAppointment</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>DoctorAvailabilityServlet</servlet-name>
+        <servlet-class>servlet.DoctorAvailabilityServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>DoctorAvailabilityServlet</servlet-name>
+        <url-pattern>/doctorAvailability</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>DoctorScheduleServlet</servlet-name>
+        <servlet-class>servlet.DoctorScheduleServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>DoctorScheduleServlet</servlet-name>
+        <url-pattern>/doctor_schedule</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>DoctorCancelServlet</servlet-name>
+        <servlet-class>servlet.DoctorCancelServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>DoctorCancelServlet</servlet-name>
+        <url-pattern>/doctor_cancel</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>LogoutServlet</servlet-name>
+        <servlet-class>servlet.LogoutServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>LogoutServlet</servlet-name>
+        <url-pattern>/logout</url-pattern>
+    </servlet-mapping>
+
+</web-app>

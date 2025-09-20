@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8" />
+    <title>Διαθέσιμα Ραντεβού</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+        :root{--bg:#eef2f7;--card:#fff;--txt:#111827;--muted:#6b7280;--pri:#1e90ff;--pri-dark:#0f74d1;}
+        *{box-sizing:border-box} body{margin:0;background:var(--bg);font-family:Inter,system-ui,Segoe UI,Arial}
+        .card{max-width:760px;margin:48px auto;background:var(--card);padding:28px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+        h1{margin:0 0 18px;text-align:center}
+        label{font-weight:700;display:block;margin:14px 0 8px}
+        select{width:100%;padding:12px;border:1px solid #d1d5db;border-radius:10px}
+        .hint{color:var(--muted);font-size:13px;margin:6px 0 16px}
+        .row{display:flex;gap:12px;flex-wrap:wrap}
+        .btn{appearance:none;border:0;border-radius:10px;padding:12px 16px;font-weight:700;cursor:pointer;background:var(--pri);color:#fff}
+        .btn:disabled{opacity:.6;cursor:not-allowed}
+        .actions{margin-top:18px;display:flex;justify-content:flex-end}
+    </style>
+</head>
+<body>
+<div class="card">
+    <h1>Διαθέσιμα Ραντεβού</h1>
+
+    <div class="row">
+        <div style="flex:1 1 320px">
+            <label for="specialty">Ειδικότητα</label>
+            <select id="specialty">
+                <option value="">-- Επιλέξτε --</option>
+                <!-- Βάλε/άλλαξε όπως θέλεις -->
+                <option>Παθολόγος</option>
+                <option>Ορθοπεδικός</option>
+                <option>ΩΡΛ</option>
+                <option>Γενικός Ιατρός</option>
+                <option>Καρδιολόγος</option>
+            </select>
+            <div class="hint">Διάλεξε ειδικότητα για να φορτώσουν οι γιατροί.</div>
+        </div>
+
+        <div style="flex:1 1 320px">
+            <label for="doctor">Γιατρός</label>
+            <select id="doctor" disabled>
+                <option value="">-- Επιλέξτε --</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="actions">
+        <button id="nextBtn" class="btn" disabled>Συνέχεια ➜</button>
+    </div>
+</div>
+
+<script>
+    const spSel = document.getElementById('specialty');
+    const docSel = document.getElementById('doctor');
+    const nextBtn = document.getElementById('nextBtn');
+
+    spSel.addEventListener('change', async () => {
+      const sp = spSel.value.trim();
+      docSel.innerHTML = `<option value="">-- Επιλέξτε --</option>`;
+      docSel.disabled = true;
+      nextBtn.disabled = true;
+      if(!sp) return;
+
+      try{
+        const r = await fetch(`SearchAppointmentsServlet?specialty=${encodeURIComponent(sp)}`);
+        if(!r.ok) throw new Error('HTTP '+r.status);
+        const doctors = await r.json(); // [{username,name,surname}, ...]
+
+        if(doctors.length === 0){
+          docSel.innerHTML = `<option value="">(δεν βρέθηκαν γιατροί)</option>`;
+          return;
+        }
+        for(const d of doctors){
+          const opt = document.createElement('option');
+          opt.value = d.username;
+          opt.textContent = `${d.surname} ${d.name}`;
+          opt.dataset.name = d.name;
+          opt.dataset.surname = d.surname;
+          docSel.appendChild(opt);
+        }
+        docSel.disabled = false;
+      }catch(e){
+        docSel.innerHTML = `<option value="">Σφάλμα φόρτωσης</option>`;
+      }
+    });
+
+    docSel.addEventListener('change', () => {
+      nextBtn.disabled = !(spSel.value && docSel.value);
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if(!(spSel.value && docSel.value)) return;
+      const opt = docSel.options[docSel.selectedIndex];
+      const params = new URLSearchParams({
+        specialty: spSel.value,
+        doctorUsername: docSel.value,
+        doctorName: `${opt.dataset.surname} ${opt.dataset.name}`
+      });
+      // Πάμε στη σελίδα επιλογής ημερομηνίας/slot
+      location.href = `book_appointment.html?${params.toString()}`;
+    });
+</script>
+</body>
+</html>
